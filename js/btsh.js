@@ -490,8 +490,26 @@ function btsh(baseurl, tournament_key) {
 	async function ws_sendmsg(msg) {
 		var socket = ws;
 		waitForSocketConnection(socket, () => {
-			const msg_json = JSON.stringify(msg);
+			const now = performance.now();
+			let payload = msg;
+			if (socket.receiptResult) {
+				if (now - socket.receiptResult.at < 300000)
+					payload = Object.assign({}, payload, {previous_receipt:{id:socket.receiptResult.id, ms:socket.receiptResult.ms}});
+				socket.receiptResult = null;
+			}
+			if (ws === socket && ['score_update', 'device_info', 'command_done', 'display_rendered'].includes(msg.type) &&
+				state && settings.get_mode(state) !== 'display' &&
+				(!socket.receiptProbe || now - socket.receiptProbe.at > 60000) &&
+				(socket.lastReceiptAt == null || now - socket.lastReceiptAt >= 1000)) {
+				socket.receiptSequence = (socket.receiptSequence || 0) + 1;
+				payload = Object.assign({}, payload, {receipt_id:socket.receiptSequence});
+			}
+			const msg_json = JSON.stringify(payload);
 			try {
+				if (payload.receipt_id) {
+					socket.lastReceiptAt = performance.now();
+					socket.receiptProbe = {id:payload.receipt_id, at:socket.lastReceiptAt};
+				}
 				socket.send(msg_json);
 				clear_bts_not_reachable();
 			} catch (e) {
@@ -532,6 +550,16 @@ function btsh(baseurl, tournament_key) {
 	function handle_message(ws_msg) {
 		var msg_json = ws_msg.data;
 		var msg = JSON.parse(msg_json);
+		if (msg && msg.type === 'tablet_received') {
+			const socket = ws_msg.currentTarget || ws_msg.target;
+			if (socket && ws === socket && socket.receiptProbe?.id === msg.receipt_id) {
+				const now = performance.now();
+				const ms = now - socket.receiptProbe.at;
+				socket.receiptProbe = null;
+				if (ms >= 0 && ms <= 60000) socket.receiptResult = {id:msg.receipt_id, ms:Math.round(ms), at:now};
+			}
+			return;
+		}
 		if (!msg) {
 			network.errstate('btsh.score', {
 				type: 'error',

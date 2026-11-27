@@ -49,6 +49,28 @@ describe('BTS input surfaces', function() {
   const update = mode => receive({type:'change', ctype:'settings-update', val:{devicemode:'umpire', tablet_mode:mode}});
   return {context, document, update, receive, rendered, sockets};
  }
+ it('times a correlated tablet receipt and reports it once on the next send', function() {
+  const {context, sockets} = client(), socket = sockets[0], sent = [];
+  let now = 200;
+  context.performance = {now:() => now};
+  context.WebSocket.OPEN = 1;
+  context.setTimeout = fn => fn();
+  socket.send = raw => sent.push(JSON.parse(raw));
+  socket.sendmsg({type:'score_update'});
+  const id = sent[0].receipt_id;
+  assert(Number.isSafeInteger(id));
+  now += 680;
+  const ack = (target, rid) => socket.onmessage({currentTarget:target, data:JSON.stringify({type:'tablet_received',receipt_id:rid})});
+  ack({}, id); ack(socket, id+1);
+  socket.sendmsg({type:'command_done'});
+  assert.strictEqual(sent[1].previous_receipt, undefined);
+  ack(socket, id);
+  assert.strictEqual(sent.length, 2);
+  socket.sendmsg({type:'command_done'});
+  assert.deepStrictEqual(sent[2].previous_receipt, {id, ms:680});
+  socket.sendmsg({type:'command_done'});
+  assert.strictEqual(sent[3].previous_receipt, undefined);
+ });
  it('opens the existing self-check-in page when the assigned profile selects it', function() {
   const c = client();c.update('self_check_in');
   assert.strictEqual(c.context.state.settings.tablet_mode, 'self_check_in');
