@@ -371,9 +371,12 @@ function btsh(baseurl, tournament_key) {
 	}
 
 	function _panel_settings_payload() {
-		return Object.assign({}, state.settings, {
+		var panel_settings = Object.assign({}, state.settings, {
 			devicemode: settings.get_mode(state) === 'display' ? 'display' : 'umpire',
 		});
+		// BTS supplied this display name. Echoing it would override a fresh DNS lookup.
+		delete panel_settings.hostname;
+		return panel_settings;
 	}
 
 	function confirm_match_finished(command) {

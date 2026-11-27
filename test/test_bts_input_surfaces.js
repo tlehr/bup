@@ -47,8 +47,19 @@ describe('BTS input surfaces', function() {
   assert.strictEqual(sockets.length, 1);
   const receive = message => sockets[0].onmessage({data:JSON.stringify(message)});
   const update = mode => receive({type:'change', ctype:'settings-update', val:{devicemode:'umpire', tablet_mode:mode}});
-  return {context, document, update, receive, rendered, sockets};
+  return {context, document, update, receive, rendered, sockets, instance};
  }
+ it('keeps the last BTS hostname for display without sending it as the tablet hostname', function() {
+  const {context, sockets, instance} = client();
+  context.state.settings.hostname = 'Android-4';
+  let init;
+  sockets[0].sendmsg = message => {init = message;};
+  instance.reload_match_information();
+  assert.strictEqual(init.type, 'init');
+  assert.strictEqual(init.panel_settings.devicemode, 'umpire');
+  assert.strictEqual(Object.hasOwn(init.panel_settings, 'hostname'), false);
+  assert.strictEqual(context.state.settings.hostname, 'Android-4');
+ });
  it('times a correlated tablet receipt and reports it once on the next send', function() {
   const {context, sockets} = client(), socket = sockets[0], sent = [];
   let now = 200;
