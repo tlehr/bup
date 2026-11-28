@@ -225,6 +225,7 @@ function hash(settings, event) {
 		court_id: settings.displaymode_court_id,
 		reverse_order: settings.displaymode_reverse_order,
 		show_pause: settings.d_show_pause,
+		negative_timers: settings.negative_timers,
 		show_court_number: settings.d_show_court_number,
 		show_competition: settings.d_show_competition,
 		show_round: settings.d_show_round,
@@ -5923,6 +5924,7 @@ function _v2_2court_layout_key(s, colors) {
 		s.settings.displaymode_style || '',
 		s.settings.displaymode_reverse_order ? '1' : '0',
 		s.settings.d_show_pause ? '1' : '0',
+		s.settings.negative_timers ? '1' : '0',
 		s.settings.d_show_court_number !== false ? '1' : '0',
 		s.settings.d_show_competition !== false ? '1' : '0',
 		s.settings.d_show_round !== false ? '1' : '0',
@@ -6241,6 +6243,7 @@ function _v2_tournamentcourt_render_meta(cache, s, dto, colors) {
 		timer ? timer.exigent : '',
 		timer ? timer.upwards : '',
 		timer ? timer.restart : '',
+		s.settings.negative_timers ? '1' : '0',
 		colors.fg2,
 		colors.exp,
 	]);
@@ -6714,6 +6717,7 @@ function _v2_teamcourt_render_meta(cache, s, dto, colors) {
 		timer_state ? timer_state.timer.exigent : '',
 		timer_state ? timer_state.timer.upwards : '',
 		timer_state ? timer_state.timer.restart : '',
+		s.settings.negative_timers ? '1' : '0',
 		dto.match && dto.match.round_name ? dto.match.round_name : '',
 		colors.fg2,
 	]);
@@ -9753,7 +9757,7 @@ function option_applies(style_id, option_name) {
 	};
 	var bs = BY_STYLE[style_id];
 	if (bs) {
-		return utils.includes(bs, option_name);
+		return utils.includes(bs, option_name) || (option_name === 'negative_timers' && utils.includes(bs, 'show_pause'));
 	}
 }
 

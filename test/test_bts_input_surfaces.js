@@ -108,6 +108,19 @@ describe('BTS input surfaces', function() {
   {type:'display_multi_state', selected_court_id:'__multi__', court_states:[{court:{id:'court-1', label:'1'}, match:null}]},
   {type:'court_picker_state', courts:[{court_id:'court-1', court_num:'1'}]},
  ];
+ displayMessages.forEach(payload => {
+  it('applies negative timers immediately in ' + payload.type, function() {
+   const c = client(), timer = require('../js/timer');
+   for (const enabled of [true, false, true]) {
+    c.receive(Object.assign({client_mode:'display', display:{client_id:'screen-1'},
+     display_settings:{style:'tournamentcourt', negative_timers:enabled}}, payload));
+    assert.strictEqual(c.context.state.settings.negative_timers, enabled);
+    const value = timer.calc({settings:c.context.state.settings, timer:{start:1000, duration:1000}}, 14000);
+    assert.strictEqual(value.visible, enabled);
+    assert.strictEqual(value.str, enabled ? '-0:12' : '0');
+   }
+  });
+ });
  ['registration_check', 'self_check_in'].forEach(mode => {
   displayMessages.forEach(payload => {
    it('switches directly from ' + mode + ' to ' + payload.type + ' and back', function() {

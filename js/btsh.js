@@ -782,6 +782,7 @@ function btsh(baseurl, tournament_key) {
 			'd_scale',
 			'd_team_colors',
 			'd_show_pause',
+			'negative_timers',
 			'd_show_court_number',
 			'd_show_competition',
 			'd_show_round',

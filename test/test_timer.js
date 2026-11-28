@@ -8,6 +8,13 @@ var bup = tutils.bup;
 
 
 _describe('timer', function() {
+	_it('keeps minutes and two-digit seconds through the countdown and zero crossing', function() {
+		var state = {timer: {start: 100000, duration: 120000}, settings: {negative_timers: true}};
+		[[65000, '1:05'], [60000, '1:00'], [59000, '0:59'], [9000, '0:09'], [1000, '0:01'], [0, '0:00'], [-1000, '-0:01']].forEach(function(example) {
+			assert.strictEqual(bup.timer.calc(state, 220000 - example[0]).str, example[1]);
+		});
+	});
+
 	_it('calc', function() {
 		assert.deepStrictEqual(
 			bup.timer.calc({}),
@@ -71,7 +78,7 @@ _describe('timer', function() {
 				visible: true,
 				ms: 4720,
 				next: 720,
-				str: '5',
+				str: '0:05',
 				exigent: true,
 			}
 		);
