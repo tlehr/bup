@@ -1,6 +1,76 @@
 'use strict';
 var render = (function() {
 
+// Observe the rendered score independently of point handling. Never replay a press
+// or reload the match to repair a stale display.
+var score_watch_state = null;
+var score_watch_timer = null;
+var score_watch_last_report = null;
+
+function _score_display_snapshot(s) {
+	var expected = [], actual = [];
+	var table = document.querySelector('#score_table');
+	for (var i = 0; i < s.match.max_games; i++) {
+		var game = i < s.match.finished_games.length ? s.match.finished_games[i] :
+			(i === s.match.finished_games.length && !s.match.finish_confirmed ? s.game : null);
+		if (s.match.finish_confirmed && i === s.match.finished_games.length - 1) game = s.game;
+		var row = table && table.querySelector('#score_game_' + i);
+		['left', 'right'].forEach(function(side, side_index) {
+			var team = s.game.team1_left ? side_index : 1 - side_index;
+			expected.push(String(game ? game.score[team] : 0));
+			var label = row && row.querySelector('.score_' + side + ' > span');
+			actual.push(label ? label.textContent.trim() : null);
+		});
+	}
+	return {expected: expected, actual: actual};
+}
+
+function check_score_display(s) {
+	if (!s || !s.initialized || !s.game || !s.match || !s.ui ||
+		s.ui.editmode_active || scorecard.is_active(s) || document.hidden ||
+		(s.settings && s.settings.devicemode && s.settings.devicemode !== 'umpire')) return;
+	var view = document.querySelector('#game');
+	if (!view || !view.getClientRects().length || !s.match.max_games) return;
+	var before = _score_display_snapshot(s);
+	if (JSON.stringify(before.expected) === JSON.stringify(before.actual)) return;
+	var error = null;
+	try {
+		_score_display_init(s);
+		render_score_display(s);
+	} catch (err) {
+		error = String(err.message || err);
+	}
+	var after = _score_display_snapshot(s);
+	var repaired = !error && JSON.stringify(after.expected) === JSON.stringify(after.actual);
+	var now = Date.now(), match_id = s.setup && s.setup.match_id;
+	// Keep repeated failures bounded; repairs continue even when reporting is limited.
+	if (!score_watch_last_report || score_watch_last_report.match_id !== match_id ||
+		score_watch_last_report.repaired !== repaired || now - score_watch_last_report.at >= 30000) {
+		score_watch_last_report = {at: now, match_id: match_id, repaired: repaired};
+		console.warn('[bup score-display] ' + (repaired ? 'Anzeige automatisch korrigiert' : 'Anzeigekorrektur fehlgeschlagen'), { // eslint-disable-line no-console
+			match_id: match_id,
+			court_id: s.settings && s.settings.court_id,
+			expected: before.expected,
+			displayed: before.actual,
+			after: after.actual,
+			press_count: s.presses ? s.presses.length : 0,
+			last_press_type: s.presses && s.presses.length ? s.presses[s.presses.length - 1].type : null,
+			repaired: repaired,
+			error: error,
+		});
+	}
+	return repaired;
+}
+
+function _watch_score_display(s) {
+	score_watch_state = s;
+	if (score_watch_timer === null && typeof window !== 'undefined') {
+		score_watch_timer = window.setInterval(function() {
+			check_score_display(score_watch_state);
+		}, 1000);
+	}
+}
+
 function _mark_button(container, enabled) {
 	uiu.setClass(container, 'half-invisible', !enabled);
 	uiu.mark_disabled(
@@ -281,6 +351,7 @@ function ui_court_str(s) {
 }
 
 function ui_render(s) {
+	_watch_score_display(s);
 	var dialog_active = false;  // Is there anything to pick in the bottom?
 	var scorecard_active = scorecard.is_active(s);
 
@@ -530,6 +601,7 @@ function hide() {
 
 return {
 	ui_render: ui_render,
+	check_score_display: check_score_display,
 	ui_court_str: ui_court_str,
 	exception_dialog: exception_dialog,
 	main_court_ui: main_court_ui,

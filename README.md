@@ -30,6 +30,24 @@ Type `make deps` to install all dependencies.
 
 You can then run the tests with `make test`, and build a distribution file with `make dist`.
 
+## Score display recovery
+
+The umpire view checks its score labels against the local calculated match state
+once per second while the game is visible. A mismatch rebuilds only the score
+area, without replaying presses, changing the score, or sending another update.
+Manual score editing and scorecard mode are excluded. Background tabs are checked
+again when visible.
+
+Repairs and failures produce a `[bup score-display]` warning with match/court IDs,
+expected and displayed scores, press count, and the repair result. When served
+through BTS, its existing browser diagnostics collect these warnings under the
+tablet's device logs. Repeated identical outcomes are limited to one report per
+30 seconds. This checks DOM text; a browser compositor freeze with correct DOM
+text cannot be detected this way.
+
+Run `npm run test:score-display-recovery` for the isolated Chromium regression
+check (requires Puppeteer and Chrome; override the executable with `CHROME_BIN`).
+
 ## Browser support
 
 bup runs on all modern browsers, as well as Edge 12+, IE9+, Smart TVs, and Safari. In short: Any device sold in the last decade should work.
