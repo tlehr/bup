@@ -9,6 +9,7 @@
   "scripts": {
     "test": "mocha test/ test/integration/",
     "test:score-display-recovery": "node test/browser/score_display_recovery.js",
+    "test:retired-result": "node test/browser/retired_result.js",
     "test:watch": "npm run test -- -w"
   },
   "dependencies": {

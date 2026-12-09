@@ -222,6 +222,9 @@ function btsh(baseurl, tournament_key) {
 					called_timestamp: setup.called_timestamp || null,
 					preparation_call_timestamp: setup.preparation_call_timestamp || null,
 					network_score: match.network_score || [],
+					score_status: match.score_status || 'normal',
+					score_status_network_score: match.score_status_network_score,
+					team1_won: match.team1_won,
 					network_team1_left: match.network_team1_left,
 					network_team1_serving: match.network_team1_serving,
 					network_teams_player1_even: match.network_teams_player1_even,
@@ -1082,6 +1085,8 @@ function btsh(baseurl, tournament_key) {
 			event.matches.push({
 				setup: setup,
 				network_score: court.match.network_score || [],
+				score_status: court.match.score_status,
+				score_status_network_score: court.match.score_status_network_score,
 				end_ts: court.match.end_ts,
 				team1_won: court.match.team1_won,
 			});

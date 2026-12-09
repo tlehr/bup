@@ -101,9 +101,46 @@ function _score_text(network_score) {
 	}).join(' ');
 }
 
+function _match_score_text(s, match) {
+	var status = match.score_status;
+	var scores = match.score_status_network_score || match.network_real_scores || match.network_score;
+	var team1_won = typeof match.team1_won === 'boolean' ? match.team1_won : match.network_team1_won;
+	var presses = get_presses(match);
+	// Network scores may award the remaining points and games after retirement.
+	// Reconstruct the reached score from the actual history for the tablet UI.
+	if (presses && presses.some(function(press) {return press.type === 'retired' || press.type === 'disqualified';})) {
+		try {
+			var result = calc.remote_state({}, match.setup, presses);
+			var ending = result.match.marks.filter(function(mark) {return mark.type === 'retired' || mark.type === 'disqualified';}).pop();
+			status = result.match.finished && ending ? ending.type : null;
+			if (status) {
+				if (!Array.isArray(match.score_status_network_score) || !match.score_status_network_score.length) {
+					scores = calc.all_games(result).map(function(game) {return game.score;});
+				}
+				if (typeof match.team1_won !== 'boolean') team1_won = result.match.team1_won;
+			}
+		} catch (error) {
+			report_problem.silent_error('Failed to reconstruct special match result: ' + error.toString());
+		}
+	}
+	if (status !== 'retired' && status !== 'disqualified') {
+		return _score_text(match.network_score);
+	}
+	var winner = team1_won === false ? 1 : 0;
+	var text = (scores || []).map(function(score) {
+		return typeof team1_won === 'boolean' ? score[winner] + ':' + score[1 - winner] : score.join(':');
+	}).join(' ');
+	var label = s._(status === 'retired' ? 'exceptions:retired' : 'exceptions:black-card-title');
+	text = (text ? text + ' ' : '') + '(' + label + ')';
+	return typeof team1_won === 'boolean' ? pronunciation.teamtext_internal({setup:match.setup}, winner) + ': ' + text : text;
+}
+
 function _match_finished(match) {
 	if (!match) {
 		return false;
+	}
+	if (match.score_status === 'retired' || match.score_status === 'disqualified') {
+		return true;
 	}
 	if (match.end_ts || match.end_timestamp) {
 		return true;
@@ -238,7 +275,7 @@ function enter_match(match) {
 			settings.show();
 		};
 
-		if ((mwinner == 'inprogress') && calc.match_started(netscore)) {
+		if (!_match_finished(match) && (mwinner == 'inprogress') && calc.match_started(netscore)) {
 			bupui.make_pick(
 				state,
 				state._('network:in progress').replace('{match}', pronunciation.match_str(match.setup)), [{
@@ -257,11 +294,11 @@ function enter_match(match) {
 			return;
 		}
 
-		if (mwinner == 'left' || mwinner == 'right') {
+		if (_match_finished(match)) {
 			uiu.show_qs('#game');
 			bupui.make_pick(
 				state,
-				state._('network:match finished').replace('{score}', _score_text(netscore)).replace('{match}',
+				state._('network:match finished').replace('{score}', _match_score_text(state, match)).replace('{match}',
 				pronunciation.match_str(match.setup)), [{
 				label: state._('network:restart match'),
 			}], function() {
@@ -356,7 +393,7 @@ function _render_btsh_unassigned_court_picker(s, event, container, netw) {
 				'class': 'setup_network_match_away_players',
 			}, _btsh_players_str(match, 1));
 
-			var score_text = _score_text(match.network_score);
+			var score_text = _match_score_text(s, match);
 			uiu.el(body, 'span', {
 				'class': 'setup_network_match_score',
 			}, score_text ? score_text : '\xA0');
@@ -478,7 +515,7 @@ function ui_render_matchlist(s, event) {
 			}, _tabletoperator_str(match.setup.tabletoperators));
 		}
 
-		var score_text = _score_text(match.network_score);
+		var score_text = _match_score_text(s, match);
 		uiu.el(btn, 'span', {
 			'class': 'setup_network_match_score',
 		}, (score_text ? score_text : '\xA0'));
