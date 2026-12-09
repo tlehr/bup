@@ -48,15 +48,18 @@ function btsh(baseurl, tournament_key) {
 		);
 	}
 
-	function _registration_check_url(mode) {
+	function _registration_check_url(mode, nativeRegistration) {
+		if (mode === 'registration_check' && nativeRegistration) {
+			return '/bup/registration.html?tournament=' + encodeURIComponent(tournament_key);
+		}
 		return '/admin/t/' + encodeURIComponent(tournament_key) + '/' + (mode === 'self_check_in' ? 'self_check_in' : 'registration_check');
 	}
 
-	function _show_registration_check(mode) {
+	function _show_registration_check(mode, nativeRegistration) {
 		if (!tournament_key || typeof document === 'undefined') {
 			return false;
 		}
-		var target = _registration_check_url(mode);
+		var target = _registration_check_url(mode, nativeRegistration);
 		var overlay = document.getElementById('bts_registration_check_overlay');
 		if (!overlay) {
 			overlay = document.createElement('div');
@@ -1417,7 +1420,7 @@ function btsh(baseurl, tournament_key) {
 				if (next_settings.devicemode === 'umpire' && (next_settings.tablet_mode === 'registration_check' || next_settings.tablet_mode === 'self_check_in')) {
 					settings.update(state);
 					settings.on_mode_change(state);
-					_show_registration_check(next_settings.tablet_mode);
+					_show_registration_check(next_settings.tablet_mode, c.val?.registration_v2 === true);
 					break;
 				}
 				_hide_registration_check();

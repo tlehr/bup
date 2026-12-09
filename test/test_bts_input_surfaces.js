@@ -82,6 +82,14 @@ describe('BTS input surfaces', function() {
   socket.sendmsg({type:'command_done'});
   assert.strictEqual(sent[3].previous_receipt, undefined);
  });
+ it('opens native registration when BTS supplies the V2 registration feed', function() {
+  const c = client();
+  c.receive({type:'change',ctype:'settings-update',val:{devicemode:'umpire',tablet_mode:'registration_check',registration_v2:true}});
+  const frame = c.document.getElementById('bts_registration_check_overlay').querySelector('iframe');
+  assert.strictEqual(frame.getAttribute('src'), '/bup/registration.html?tournament=cup%201');
+  c.update('self_check_in');
+  assert.strictEqual(frame.getAttribute('src'), '/admin/t/cup%201/self_check_in');
+ });
  it('opens the existing self-check-in page when the assigned profile selects it', function() {
   const c = client();c.update('self_check_in');
   assert.strictEqual(c.context.state.settings.tablet_mode, 'self_check_in');
