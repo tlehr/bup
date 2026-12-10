@@ -27,9 +27,9 @@ dist: cleandist ## Create distribution files
 
 	node div/make_dist.js . dist/bup/ dist/bup/sources
 
-	cp registration.html dist/bup/
+	cp registration.html hall.html dist/bup/
 	mkdir -p dist/bup/js
-	cp js/registration.js dist/bup/js/
+	cp js/registration.js js/hall.js js/hall_check_in.js js/uiu.js js/utils.js js/countrycodes.js dist/bup/js/
 	cp libs/jspdf.min.js dist/bup/jspdf.dist.js
 	cp libs/jszip.min.js dist/bup/jszip.min.js
 	cp libs/pdfform.minipdf.dist.js dist/bup/pdfform.minipdf.dist.js

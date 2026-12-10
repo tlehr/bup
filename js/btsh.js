@@ -48,18 +48,26 @@ function btsh(baseurl, tournament_key) {
 		);
 	}
 
-	function _registration_check_url(mode, nativeRegistration) {
+	var hall_display_titles = {upcoming: 'Spielübersicht', current_matches: 'Aktuelle Spiele', next_matches: 'Nächste Spiele'};
+
+	function _registration_check_url(mode, nativeRegistration, profileId, locationId) {
+		if (Object.hasOwn(hall_display_titles, mode)) {
+			return '/bup/hall.html?view=' + mode + '&tournament=' + encodeURIComponent(tournament_key)
+				+ (profileId ? '&profile=' + encodeURIComponent(profileId) : '')
+				+ (locationId ? '&location_id=' + encodeURIComponent(locationId) : '');
+		}
+		if (mode === 'self_check_in' && nativeRegistration) return '/bup/hall.html?view=self_check_in&tournament=' + encodeURIComponent(tournament_key) + (profileId ? '&profile=' + encodeURIComponent(profileId) : '');
 		if (mode === 'registration_check' && nativeRegistration) {
 			return '/bup/registration.html?tournament=' + encodeURIComponent(tournament_key);
 		}
 		return '/admin/t/' + encodeURIComponent(tournament_key) + '/' + (mode === 'self_check_in' ? 'self_check_in' : 'registration_check');
 	}
 
-	function _show_registration_check(mode, nativeRegistration) {
+	function _show_registration_check(mode, nativeRegistration, profileId, locationId) {
 		if (!tournament_key || typeof document === 'undefined') {
 			return false;
 		}
-		var target = _registration_check_url(mode, nativeRegistration);
+		var target = _registration_check_url(mode, nativeRegistration, profileId, locationId);
 		var overlay = document.getElementById('bts_registration_check_overlay');
 		if (!overlay) {
 			overlay = document.createElement('div');
@@ -79,7 +87,7 @@ function btsh(baseurl, tournament_key) {
 			document.body.appendChild(overlay);
 		}
 		var frame = overlay.querySelector('iframe');
-		if (frame) frame.setAttribute('title', mode === 'self_check_in' ? 'Selbst-Check-in' : 'Anmeldung');
+		if (frame) frame.setAttribute('title', hall_display_titles[mode] || (mode === 'self_check_in' ? 'Selbst-Check-in' : 'Anmeldung'));
 		if (frame && frame.getAttribute('src') !== target) {
 			frame.setAttribute('src', target);
 		}
@@ -1422,10 +1430,14 @@ function btsh(baseurl, tournament_key) {
 				);
 				state.settings = next_settings;
 				state.dads = (c.val && c.val.advertisements) ? c.val.advertisements : [];
+				if (next_settings.devicemode === 'display' && c.val?.hall_v2 && Object.hasOwn(hall_display_titles, next_settings.displaymode_style)) {
+					_show_registration_check(next_settings.displaymode_style, true, c.val.id, c.val.hall_location_id);
+					break;
+				}
 				if (next_settings.devicemode === 'umpire' && (next_settings.tablet_mode === 'registration_check' || next_settings.tablet_mode === 'self_check_in')) {
 					settings.update(state);
 					settings.on_mode_change(state);
-					_show_registration_check(next_settings.tablet_mode, c.val?.registration_v2 === true);
+					_show_registration_check(next_settings.tablet_mode, (next_settings.tablet_mode === 'self_check_in' ? c.val?.hall_v2 : c.val?.registration_v2) === true, c.val?.id);
 					break;
 				}
 				_hide_registration_check();

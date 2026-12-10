@@ -82,6 +82,14 @@ describe('BTS input surfaces', function() {
   socket.sendmsg({type:'command_done'});
   assert.strictEqual(sent[3].previous_receipt, undefined);
  });
+ it('switches between the three assigned BUP hall displays', function() {
+  const c = client();
+  for (const view of ['upcoming', 'current_matches', 'next_matches']) {
+   c.receive({type:'change',ctype:'settings-update',val:{devicemode:'display',displaymode_style:view,hall_v2:true,id:'Hall A',hall_location_id:'id&B'}});
+   const frame = c.document.getElementById('bts_registration_check_overlay').querySelector('iframe');
+   assert.strictEqual(frame.getAttribute('src'), '/bup/hall.html?view=' + view + '&tournament=cup%201&profile=Hall%20A&location_id=id%26B');
+  }
+ });
  it('opens native registration when BTS supplies the V2 registration feed', function() {
   const c = client();
   c.receive({type:'change',ctype:'settings-update',val:{devicemode:'umpire',tablet_mode:'registration_check',registration_v2:true}});
@@ -89,6 +97,12 @@ describe('BTS input surfaces', function() {
   assert.strictEqual(frame.getAttribute('src'), '/bup/registration.html?tournament=cup%201');
   c.update('self_check_in');
   assert.strictEqual(frame.getAttribute('src'), '/admin/t/cup%201/self_check_in');
+ });
+ it('opens the BUP hall page when the server advertises self check-in over v2', function() {
+  const c = client();
+  c.receive({type:'change',ctype:'settings-update',val:{devicemode:'umpire',id:'Tablet A',tablet_mode:'self_check_in',hall_v2:true}});
+  const frame = c.document.getElementById('bts_registration_check_overlay').querySelector('iframe');
+  assert.strictEqual(frame.getAttribute('src'), '/bup/hall.html?view=self_check_in&tournament=cup%201&profile=Tablet%20A');
  });
  it('opens the existing self-check-in page when the assigned profile selects it', function() {
   const c = client();c.update('self_check_in');
