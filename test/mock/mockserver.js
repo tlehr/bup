@@ -16,6 +16,7 @@ function server(options) {
 
 	options.handlers = [
 		httpd_utils.prefixed('/btde/', btde.handler),
+		httpd_utils.prefixed('/login/', (req, res, pathname) => btde.handler(req, res, '/ticker/login' + pathname)),
 		static_handler.file_handler('/', miniserver.ROOT_DIR),
 	];
 

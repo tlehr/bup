@@ -107,6 +107,7 @@ constructor() {
 	this.handler = options_middleware(httpd_utils.multi_handler([
 		static_handler.file_handler('/ticker/bup/', miniserver.ROOT_DIR, 'bup.html'),
 		delayed(httpd_utils.multi_handler([
+			(...a) => this.count_handler(...a),
 			(...a) => this.write_handler(...a),
 			httpd_utils.redirect_handler('/', 'ticker/login/'),
 			(...a) => this.login_handler(...a),
@@ -233,6 +234,35 @@ start_handler(req, res, pathname) {
 </body>
 </html>
 `);
+	});
+}
+
+count_handler(req, res, pathname) {
+	if (pathname !== '/ticker/login/count.php' || req.method !== 'GET') return 'unhandled';
+
+	this.require_user(req, res, (err, user, {event}) => {
+		const fixtures = event.matches.map((match, index) => {
+			const court = event.courts.find(item => item.match_id === match.setup.match_id);
+			return {
+				id: String(index + 1),
+				dis: match.setup.match_name,
+				home: _btde_players_string(match.setup.teams[0].players),
+				guest: _btde_players_string(match.setup.teams[1].players),
+				court: court ? court.court_id : '0',
+				course: (match.network_score || []).map(score => [score.join(':')]),
+			};
+		});
+		res.setHeader('Content-Type', 'application/json; charset=utf-8');
+		res.end(JSON.stringify({
+			league: BTDE_LEAGUE_NAME[event.league_key],
+			home: event.team_names[0],
+			guest: event.team_names[1],
+			matchday: String(event.matchday),
+			datetime: event.date + ' ' + event.starttime,
+			venue: event.location,
+			url: event.report_urls[0],
+			fixtures,
+		}));
 	});
 }
 

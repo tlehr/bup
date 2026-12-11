@@ -294,6 +294,8 @@ _describe('integration tests', () => {
 			'Login badmintonticker'
 		);
 
+		await eventually_invisible(upage, '.network_court_fetch_status');
+
 		// Log in with incorrect credentials
 		await upage.type('.settings_container .settings_login input[name="user"]', 'invalid_user');
 		await upage.type('.settings_container .settings_login input[name="password"]', 'invalid_pw');
@@ -328,7 +330,7 @@ _describe('integration tests', () => {
 		);
 		assert.strictEqual(await upage.evaluate(() =>
 			document.querySelector('#setup_network_matches button:first-child .setup_network_match_match_name').innerText),
-			'HD1'
+			'TV Refrath 2 - STC Blau-Weiss Solingen HD1'
 		);
 		assert.strictEqual(await upage.evaluate(() =>
 			document.querySelector('#setup_network_matches button:first-child .setup_network_match_home_players').innerText),
@@ -344,7 +346,7 @@ _describe('integration tests', () => {
 		);
 
 		// Relogin as TVR1
-		click_qs(upage, 'a[data-i18n="login:link"]');
+		await click_qs(upage, 'a[data-i18n="login:link"]');
 
 		await eventually_visible(upage, '.settings_network_login_container>.settings_login');
 		await eventually_visible(upage, '.settings_network_login_container>.settings_login button.login_button');
@@ -365,7 +367,7 @@ _describe('integration tests', () => {
 		);
 		assert.strictEqual(await upage.evaluate(() =>
 			document.querySelector('#setup_network_matches button:first-child .setup_network_match_match_name').innerText),
-			'HD1'
+			'TV Refrath - TSV Neuhausen-Nymphenburg HD1'
 		);
 		assert.strictEqual(await upage.evaluate(() =>
 			document.querySelector('#setup_network_matches button:first-child .setup_network_match_home_players').innerText),

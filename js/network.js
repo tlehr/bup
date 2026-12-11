@@ -707,6 +707,11 @@ function errstate(component, err) {
 		if (component == 'all') {
 			was_erroneous = true;
 			erroneous = {};
+			if (retry_courts_after_login) {
+				var retry = retry_courts_after_login;
+				retry_courts_after_login = null;
+				retry();
+			}
 		} else {
 			was_erroneous = erroneous[component];
 			erroneous[component] = false;
@@ -806,6 +811,8 @@ function ui_init_court(s, hash_query) {
 	});
 }
 
+var retry_courts_after_login;
+
 function fetch_courts(s, success_callback) {
 	var netw = get_netw();
 	if (!netw.fetch_courts) {
@@ -820,6 +827,14 @@ function fetch_courts(s, success_callback) {
 
 	var done = false;
 	var on_success = function(err, courts) {
+		if (err && err.type === 'login-required') {
+			uiu.remove(court_status_container);
+			retry_courts_after_login = function() {
+				fetch_courts(s, success_callback);
+			};
+			errstate('courts', err);
+			return;
+		}
 		if (err) {
 			var court_status_error = uiu.el(court_status_container, 'div', 'network_court_fetch_error');
 			uiu.el(court_status_error, 'span', {}, err.msg);
