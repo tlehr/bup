@@ -349,7 +349,7 @@ _describe('UAE 5x11_11 sudden death scoring', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 11-10 11-5\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 11-10 11-5\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 11-10 11-5\n\nConfirming the result by clicking.');
@@ -372,7 +372,7 @@ _describe('UAE 5x11_11 sudden death scoring', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 11-10 11-5\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 11-10 11-5\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 11-10 11-5\n\nConfirming the result by clicking.');
@@ -697,7 +697,7 @@ _describe('UAE 5x11_11 sudden death scoring', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob 6-11 10-11 11-10 11-2 11-9\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob 6-11 10-11 11-10 11-2 11-9\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob 6-11 10-11 11-10 11-2 11-9\n\nConfirming the result by clicking.');
@@ -739,7 +739,7 @@ _describe('UAE 5x11_11 sudden death scoring', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob 6-11 10-11 11-10 11-2 11-10\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob 6-11 10-11 11-10 11-2 11-10\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob 6-11 10-11 11-10 11-2 11-10\n\nConfirming the result by clicking.');
@@ -761,7 +761,7 @@ _describe('UAE 5x11_11 sudden death scoring', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 11-10 10-11 2-11 11-10\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 11-10 10-11 2-11 11-10\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 11-10 10-11 2-11 11-10\n\nConfirming the result by clicking.');
@@ -785,7 +785,7 @@ _describe('UAE 5x11_11 sudden death scoring', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 11-10 10-11 2-11 11-10\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 11-10 10-11 2-11 11-10\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 11-10 10-11 2-11 11-10\n\nConfirming the result by clicking.');

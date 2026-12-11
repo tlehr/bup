@@ -138,7 +138,7 @@ _describe('Golden game (1x11_15) counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-4\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-4\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-4\n\nConfirming the result by clicking.');
@@ -220,7 +220,7 @@ _describe('Golden game (1x11_15) counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 13-11\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 13-11\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 13-11\n\nConfirming the result by clicking.');
@@ -276,7 +276,7 @@ _describe('Golden game (1x11_15) counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 15-13\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 15-13\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 15-13\n\nConfirming the result by clicking.');
@@ -317,7 +317,7 @@ _describe('Golden game (1x11_15) counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 15-14\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 15-14\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 15-14\n\nConfirming the result by clicking.');
@@ -338,7 +338,7 @@ _describe('Golden game (1x11_15) counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob 15-14\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob 15-14\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob 15-14\n\nConfirming the result by clicking.');

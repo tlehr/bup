@@ -430,7 +430,7 @@ _describe('BWF experimental 5x11/3 counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 13-12 11-5\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 13-12 11-5\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 13-12 11-5\n\nConfirming the result by clicking.');
@@ -453,7 +453,7 @@ _describe('BWF experimental 5x11/3 counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 13-12 11-5\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 13-12 11-5\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 13-12 11-5\n\nConfirming the result by clicking.');
@@ -810,7 +810,7 @@ _describe('BWF experimental 5x11/3 counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob 6-11 12-13 13-10 11-2 11-9\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob 6-11 12-13 13-10 11-2 11-9\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob 6-11 12-13 13-10 11-2 11-9\n\nConfirming the result by clicking.');
@@ -868,7 +868,7 @@ _describe('BWF experimental 5x11/3 counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob 6-11 12-13 13-10 11-2 13-12\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob 6-11 12-13 13-10 11-2 13-12\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob 6-11 12-13 13-10 11-2 13-12\n\nConfirming the result by clicking.');
@@ -890,7 +890,7 @@ _describe('BWF experimental 5x11/3 counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 13-12 10-13 2-11 13-10\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 13-12 10-13 2-11 13-10\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 13-12 10-13 2-11 13-10\n\nConfirming the result by clicking.');
@@ -914,7 +914,7 @@ _describe('BWF experimental 5x11/3 counting', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 13-12 10-13 2-11 13-10\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 13-12 10-13 2-11 13-10\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 13-12 10-13 2-11 13-10\n\nConfirming the result by clicking.');

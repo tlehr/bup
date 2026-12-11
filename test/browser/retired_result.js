@@ -45,7 +45,7 @@ const root = path.resolve(__dirname, '../..');
     points:state.game.score, score:Array.from(document.querySelectorAll('#score_game_0 .score > span'), node => node.textContent)};
   });
   assert(initial.dialog.includes('A hat aufgegeben.'));
-  assert(initial.dialog.includes('B 6-3'));
+  assert(initial.dialog.includes('Das Spiel wurde gewonnen von\nB 6-3'));
   assert.deepStrictEqual(initial.points, [3, 6]);
   assert.deepStrictEqual(initial.score, ['3', '6']);
   console.log('PASS: retirement confirmation keeps the reached points and names B as winner');

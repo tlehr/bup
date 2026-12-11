@@ -1318,7 +1318,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, SINGLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob 23-21 30-29\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob 23-21 30-29\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob 23-21 30-29\n\nConfirming the result by clicking.');
@@ -1497,7 +1497,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_TEAM_SETUP);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von B team 23-21 29-30 22-20\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nB team 23-21 29-30 22-20\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by B team 23-21 29-30 22-20\n\nConfirming the result by clicking.');
@@ -1507,21 +1507,21 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, SINGLES_TEAM_SETUP);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von B team 23-21 29-30 22-20\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nB team 23-21 29-30 22-20\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by B team 23-21 29-30 22-20\n\nConfirming the result by clicking.');
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 23-21 29-30 22-20\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 23-21 29-30 22-20\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob and Birgit 23-21 29-30 22-20\n\nConfirming the result by clicking.');
 		s = state_after(alt_presses, SINGLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob 23-21 29-30 22-20\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob 23-21 29-30 22-20\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob 23-21 29-30 22-20\n\nConfirming the result by clicking.');
@@ -1533,19 +1533,19 @@ _describe('pronunciation', function() {
 		s = state_after(presses, SINGLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 21-23 30-29 21-19\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 21-23 30-29 21-19\n\nBestätigen des Ergebnisses durch Klick.');
 		s = state_after(presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 21-23 30-29 21-19\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 21-23 30-29 21-19\n\nBestätigen des Ergebnisses durch Klick.');
 		s = state_after(presses, SINGLES_TEAM_SETUP);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von A team 21-23 30-29 21-19\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nA team 21-23 30-29 21-19\n\nBestätigen des Ergebnisses durch Klick.');
 		s = state_after(presses, DOUBLES_TEAM_SETUP);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von A team 21-23 30-29 21-19\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nA team 21-23 30-29 21-19\n\nBestätigen des Ergebnisses durch Klick.');
 	});
 
 	_it('cards basics', function() {
@@ -1683,7 +1683,7 @@ _describe('pronunciation', function() {
 		s = state_after(presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Bob, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 4-4\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 4-4\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Bob, disqualified for misconduct.\n\n' +
 			'Match won by Andrew and Alice 4-4\n\nConfirming the result by clicking.');
@@ -1697,7 +1697,7 @@ _describe('pronunciation', function() {
 		s = state_after(presses, DOUBLES_TEAM_SETUP);
 		assert.equal(pronounce_de(s),
 			'Bob, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von A team 4-4\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nA team 4-4\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Bob, disqualified for misconduct.\n\n' +
 			'Match won by A team 4-4\n\nConfirming the result by clicking.');
@@ -2064,7 +2064,7 @@ _describe('pronunciation', function() {
 		assert.deepEqual(s.game.score, [21, 12]);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 21-19 19-21 21-12\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 21-19 19-21 21-12\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
@@ -2088,7 +2088,7 @@ _describe('pronunciation', function() {
 			'Satz.\n' +
 			'Bob, Fehler wegen unsportlichen Verhaltens.\n' +
 			'\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 21-19 19-21 21-12\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 21-19 19-21 21-12\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 
 		presses.push({
@@ -2108,7 +2108,7 @@ _describe('pronunciation', function() {
 			'Satz.\n' +
 			'Bob, Fehler wegen unsportlichen Verhaltens.\n' +
 			'Alice, Fehler wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 21-19 19-21 21-12\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 21-19 19-21 21-12\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 	});
 
@@ -2221,7 +2221,7 @@ _describe('pronunciation', function() {
 		var s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Bob hat aufgegeben.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Bob retired.\n\n' +
 			'Match won by Andrew and Alice 0-0\n\nConfirming the result by clicking.');
@@ -2236,7 +2236,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_TEAM_SETUP);
 		assert.equal(pronounce_de(s),
 			'Alice hat aufgegeben.\n\n' +
-			'Das Spiel wurde gewonnen von B team 2-3\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nB team 2-3\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Alice retired.\n\n' +
 			'Match won by B team 2-3\n\nConfirming the result by clicking.');
@@ -2268,7 +2268,7 @@ _describe('pronunciation', function() {
 		s = state_after(presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Andrew hat aufgegeben.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 19-21 2-2\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 19-21 2-2\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Andrew retired.\n\n' +
 			'Match won by Bob and Birgit 19-21 2-2\n\nConfirming the result by clicking.');
@@ -2285,7 +2285,7 @@ _describe('pronunciation', function() {
 		var s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Bob hat aufgegeben.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Bob retired.\n\n' +
 			'Match won by Andrew and Alice 0-0\n\nConfirming the result by clicking.');
@@ -2303,7 +2303,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Andrew hat aufgegeben.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Andrew retired.\n\n' +
 			'Match won by Bob and Birgit 0-0\n\nConfirming the result by clicking.');
@@ -2322,7 +2322,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Birgit hat aufgegeben.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Birgit retired.\n\n' +
 			'Match won by Andrew and Alice 0-0\n\nConfirming the result by clicking.');
@@ -2341,7 +2341,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Alice hat aufgegeben.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Alice retired.\n\n' +
 			'Match won by Bob and Birgit 0-0\n\nConfirming the result by clicking.');
@@ -2358,7 +2358,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Andrew hat aufgegeben.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Andrew retired.\n\n' +
 			'Match won by Bob and Birgit 0-0\n\nConfirming the result by clicking.');
@@ -2373,7 +2373,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Andrew hat aufgegeben.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 19-21\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 19-21\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Andrew retired.\n\n' +
 			'Match won by Bob and Birgit 19-21\n\nConfirming the result by clicking.');
@@ -2390,7 +2390,7 @@ _describe('pronunciation', function() {
 		var s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Bob, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Bob, disqualified for misconduct.\n\n' +
 			'Match won by Andrew and Alice 0-0\n\nConfirming the result by clicking.');
@@ -2408,7 +2408,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Andrew, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Andrew, disqualified for misconduct.\n\n' +
 			'Match won by Bob and Birgit 0-0\n\nConfirming the result by clicking.');
@@ -2427,7 +2427,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Birgit, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Birgit, disqualified for misconduct.\n\n' +
 			'Match won by Andrew and Alice 0-0\n\nConfirming the result by clicking.');
@@ -2446,7 +2446,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Alice, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Alice, disqualified for misconduct.\n\n' +
 			'Match won by Bob and Birgit 0-0\n\nConfirming the result by clicking.');
@@ -2463,7 +2463,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Andrew, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 0-0\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Andrew, disqualified for misconduct.\n\n' +
 			'Match won by Bob and Birgit 0-0\n\nConfirming the result by clicking.');
@@ -2478,7 +2478,7 @@ _describe('pronunciation', function() {
 		s = state_after(alt_presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s),
 			'Andrew, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 19-21\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob und Birgit 19-21\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Andrew, disqualified for misconduct.\n\n' +
 			'Match won by Bob and Birgit 19-21\n\nConfirming the result by clicking.');
@@ -2911,7 +2911,7 @@ _describe('pronunciation', function() {
 		assert.equal(pronounce_de(s),
 			'Bob, Fehler wegen unsportlichen Verhaltens.\n' +
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 21-23 30-29 21-16\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 21-23 30-29 21-16\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Bob, fault for misconduct.\n' +
 			'Game.\n\n' +
@@ -2934,7 +2934,7 @@ _describe('pronunciation', function() {
 			'Bob, Fehler wegen unsportlichen Verhaltens.\n' +
 			'Satz.\n' +
 			'Alice, Verwarnung wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 21-23 30-29 21-16\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 21-23 30-29 21-16\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Bob, fault for misconduct.\n' +
 			'Game.\n' +
@@ -2956,7 +2956,7 @@ _describe('pronunciation', function() {
 			'Alice, Verwarnung wegen unsportlichen Verhaltens.\n' +
 			'Alice, Fehler wegen unsportlichen Verhaltens.\n' +
 			'\n' +
-			'Das Spiel wurde gewonnen von Alice 21-23 30-29 21-16\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 21-23 30-29 21-16\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.equal(pronounce_en(s),
 			'Bob, fault for misconduct.\n' +
 			'Game.\n' +
@@ -3528,7 +3528,7 @@ _describe('pronunciation', function() {
 		s = state_after(presses, SINGLES_SETUP_5x11);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-1 11-3 4-11 5-11 11-6\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nAlice 11-1 11-3 4-11 5-11 11-6\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
@@ -3537,7 +3537,7 @@ _describe('pronunciation', function() {
 		s = state_after(presses, DOUBLES_SETUP_5x11);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Andrew und Alice 11-1 11-3 4-11 5-11 11-6\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nAndrew und Alice 11-1 11-3 4-11 5-11 11-6\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
@@ -3546,7 +3546,7 @@ _describe('pronunciation', function() {
 		s = state_after(presses, SINGLES_TEAM_SETUP_5x11);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von A team 11-1 11-3 4-11 5-11 11-6\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nA team 11-1 11-3 4-11 5-11 11-6\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
@@ -3555,7 +3555,7 @@ _describe('pronunciation', function() {
 		s = state_after(presses, DOUBLES_TEAM_SETUP_5x11);
 		assert.equal(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von A team 11-1 11-3 4-11 5-11 11-6\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nA team 11-1 11-3 4-11 5-11 11-6\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 		assert.equal(pronounce_en(s),
 			'Game.\n\n' +
@@ -3988,7 +3988,7 @@ _describe('pronunciation', function() {
 		s = state_after(presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s, 1040000),
 			'Andrew, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 11-6\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nBob und Birgit 11-6\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 		assert.equal(pronounce_en(s, 1040000),
 			'Andrew, disqualified for misconduct.\n\n' +
@@ -4295,7 +4295,7 @@ _describe('pronunciation', function() {
 		s = state_after(presses, DOUBLES_SETUP);
 		assert.equal(pronounce_de(s, 1040000),
 			'Andrew, disqualifiziert wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 21-6\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nBob und Birgit 21-6\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 		assert.equal(pronounce_en(s, 1040000),
 			'Andrew, disqualified for misconduct.\n\n' +
@@ -4312,7 +4312,7 @@ _describe('pronunciation', function() {
 		assert.equal(pronounce_de(s, 1040000),
 			'Andrew, disqualifiziert wegen unsportlichen Verhaltens.\n' +
 			'Birgit, Fehler wegen unsportlichen Verhaltens.\n\n' +
-			'Das Spiel wurde gewonnen von Bob und Birgit 21-6\n\nBestätigen des Ergebnisses durch Klick.'
+			'Das Spiel wurde gewonnen von\nBob und Birgit 21-6\n\nBestätigen des Ergebnisses durch Klick.'
 		);
 		assert.equal(pronounce_en(s, 1040000),
 			'Andrew, disqualified for misconduct.\n' +

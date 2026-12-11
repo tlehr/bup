@@ -560,7 +560,7 @@ _describe('Bundesliga 2017 5x11_15 counting with 90s intervals', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 15-14 11-5\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 15-14 11-5\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 15-14 11-5\n\nConfirming the result by clicking.');
@@ -583,7 +583,7 @@ _describe('Bundesliga 2017 5x11_15 counting with 90s intervals', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 15-14 11-5\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 15-14 11-5\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 15-14 11-5\n\nConfirming the result by clicking.');
@@ -908,7 +908,7 @@ _describe('Bundesliga 2017 5x11_15 counting with 90s intervals', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob 6-11 14-15 12-10 11-2 11-9\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob 6-11 14-15 12-10 11-2 11-9\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob 6-11 14-15 12-10 11-2 11-9\n\nConfirming the result by clicking.');
@@ -1003,7 +1003,7 @@ _describe('Bundesliga 2017 5x11_15 counting with 90s intervals', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Bob 6-11 14-15 12-10 11-2 15-14\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nBob 6-11 14-15 12-10 11-2 15-14\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Bob 6-11 14-15 12-10 11-2 15-14\n\nConfirming the result by clicking.');
@@ -1025,7 +1025,7 @@ _describe('Bundesliga 2017 5x11_15 counting with 90s intervals', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 15-14 10-12 2-11 15-14\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 15-14 10-12 2-11 15-14\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 15-14 10-12 2-11 15-14\n\nConfirming the result by clicking.');
@@ -1049,7 +1049,7 @@ _describe('Bundesliga 2017 5x11_15 counting with 90s intervals', function() {
 		assert.deepStrictEqual(s.timer, false);
 		assert.strictEqual(pronounce_de(s),
 			'Satz.\n\n' +
-			'Das Spiel wurde gewonnen von Alice 11-6 15-14 10-12 2-11 15-14\n\nBestätigen des Ergebnisses durch Klick.');
+			'Das Spiel wurde gewonnen von\nAlice 11-6 15-14 10-12 2-11 15-14\n\nBestätigen des Ergebnisses durch Klick.');
 		assert.strictEqual(pronounce_en(s),
 			'Game.\n\n' +
 			'Match won by Alice 11-6 15-14 10-12 2-11 15-14\n\nConfirming the result by clicking.');
