@@ -73,7 +73,7 @@ _describe('integration tests', () => {
 
 		assert.strictEqual(await page.evaluate(() =>
 			document.querySelector('.setup_network_match_match_name').innerText),
-			'1.HD'
+			'TV Refrath - BC Bischmisheim (Demo) 1.HD'
 		);
 		assert(await is_visible(page, '#settings_wrapper'));
 
@@ -113,7 +113,7 @@ _describe('integration tests', () => {
 
 		assert.strictEqual(await page.evaluate(() =>
 			document.querySelector('.setup_network_match_match_name').innerText),
-			'1.HD'
+			'TV Refrath - BC Bischmisheim (Demo) 1.HD'
 		);
 
 		assert(await is_visible(page, '#settings_wrapper'));
@@ -128,11 +128,7 @@ _describe('integration tests', () => {
 			state.settings.court_id),
 			undefined);
 		// Select court
-		const court1_btn = await page.evaluateHandle(() => {
-			const select_court_text = client_find_text('.modal-wrapper .pick_dialog span', 'Select Court');
-			return select_court_text.parentNode.querySelector('button');
-		});
-		await court1_btn.click();
+		await page.select('.settings select[name="court_select"]', '1');
 
 		assert.strictEqual(await page.evaluate(() =>
 			state.settings.court_id),
@@ -141,7 +137,7 @@ _describe('integration tests', () => {
 		// Click the button for the first match
 		assert.strictEqual(await page.evaluate(() =>
 			document.querySelector('.setup_network_match .setup_network_match_match_name').innerText),
-			'1.HD'
+			'TV Refrath - BC Bischmisheim (Demo) 1.HD'
 		);
 		assert(await is_visible(page, '#settings_wrapper'));
 		assert(!await is_visible(page, '#game'));
@@ -187,10 +183,14 @@ _describe('integration tests', () => {
 			client_find_text('.scoresheet_container text', 'This is a test note').tagName.toLowerCase()),
 			'text');
 		const last_press = await page.evaluate(() => state.presses[state.presses.length - 1]);
+		assert.match(last_press.note_id, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+		delete last_press.note_id;
 		delete last_press.court_id;
 		delete last_press.timestamp;
 		assert.deepStrictEqual(last_press, {
 			type: 'note',
+			note_role: 'umpire',
+			score: [[0, 0]],
 			val: 'This is a test note',
 		});
 
@@ -251,29 +251,30 @@ _describe('integration tests', () => {
 		assert(!await is_visible(page, '.eventsheet_container'));
 		assert(await is_visible(page, '#settings_wrapper'));
 
-		const minreq_link = await page.evaluateHandle(() =>
-			client_find_text('a.eventsheet_link', 'Mindestanforderungen Schiedsrichter')
-		);
-		await minreq_link.click();
-		await minreq_link.dispose();
-
-		assert.strictEqual(await page.evaluate(() =>
-			window.location.hash),
-			'#bldemo&lang=de&es_preview=buli2019-minsr');
-		assert(await is_visible(page, '.eventsheet_container'));
-		assert(!await is_visible(page, '#settings_wrapper'));
-
-
-		const back_btn = await page.evaluateHandle(() =>
-			client_find_text('.eventsheet_container a', 'Zurück')
-		);
-		await back_btn.click();
-		await back_btn.dispose();
-
-		assert.strictEqual(await page.evaluate(() =>
-			window.location.hash),
-			'#bldemo&lang=de&settings');
-		assert(!await is_visible(page, '.eventsheet_container'));
+		const link = await page.waitForSelector('a[data-i18n="eventsheet:label|1BL-minreqs-2020"]', {visible: true});
+		// Inspect the generated workbook at the browser's download boundary.
+		await page.evaluate(() => {
+			window.workbookDownload = new Promise(resolve => {
+				document.addEventListener('click', function onDownload(event) {
+					const anchor = event.target.closest('a[download]');
+					if (!anchor) return;
+					document.removeEventListener('click', onDownload);
+					event.preventDefault();
+					resolve({url: anchor.href, filename: anchor.download});
+				});
+			});
+		});
+		await link.click();
+		const workbook = await page.evaluate(async () => {
+			const {url, filename} = await window.workbookDownload;
+			const response = await fetch(url);
+			const zip = await JSZip.loadAsync(await response.arrayBuffer());
+			const sheet = await zip.file('xl/worksheets/sheet1.xml').async('string');
+			return {filename, sheet};
+		});
+		assert.match(workbook.filename, /^1\. BL - TV Refrath - BC Bischmisheim \(Demo\) - \d{2}\.\d{2}\.\d{4}\.xlsx$/);
+		assert.match(workbook.sheet, /TV Refrath/);
+		assert.match(workbook.sheet, /BC Bischmisheim/);
 		assert(await is_visible(page, '#settings_wrapper'));
 
 		await close();
