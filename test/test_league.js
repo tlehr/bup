@@ -62,32 +62,33 @@ _describe('eventutils', function() {
 			per_km: .35,
 			currency: '€',
 		});
+		const scoringFormat = bup.calc.scoring_format_from_counting('5x11_15^90');
 		assert.deepStrictEqual(bup.eventutils.make_empty_matches('1BL-2020', 'testev'), [{setup: {
-			counting: '5x11_15^90',
+			counting: '5x11_15^90', scoring_format: scoringFormat,
 			match_id: 'testev_1.HD', match_name: '1.HD', is_doubles: true,
 			teams: [{players: []}, {players: []}],
 		}}, {setup: {
-			counting: '5x11_15^90',
+			counting: '5x11_15^90', scoring_format: scoringFormat,
 			match_id: 'testev_DD', match_name: 'DD', is_doubles: true,
 			teams: [{players: []}, {players: []}],
 		}}, {setup: {
-			counting: '5x11_15^90',
+			counting: '5x11_15^90', scoring_format: scoringFormat,
 			match_id: 'testev_2.HD', match_name: '2.HD', is_doubles: true,
 			teams: [{players: []}, {players: []}],
 		}}, {setup: {
-			counting: '5x11_15^90',
+			counting: '5x11_15^90', scoring_format: scoringFormat,
 			match_id: 'testev_1.HE', match_name: '1.HE', is_doubles: false,
 			teams: [{players: []}, {players: []}],
 		}}, {setup: {
-			counting: '5x11_15^90',
+			counting: '5x11_15^90', scoring_format: scoringFormat,
 			match_id: 'testev_DE', match_name: 'DE', is_doubles: false,
 			teams: [{players: []}, {players: []}],
 		}}, {setup: {
-			counting: '5x11_15^90',
+			counting: '5x11_15^90', scoring_format: scoringFormat,
 			match_id: 'testev_GD', match_name: 'GD', is_doubles: true,
 			teams: [{players: []}, {players: []}],
 		}}, {setup: {
-			counting: '5x11_15^90',
+			counting: '5x11_15^90', scoring_format: scoringFormat,
 			match_id: 'testev_2.HE', match_name: '2.HE', is_doubles: false,
 			teams: [{players: []}, {players: []}],
 		}}]);
