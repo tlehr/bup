@@ -843,6 +843,22 @@ _describe('UAE 5x11_11 sudden death scoring', function() {
 			'right');
 	});
 
+	_it('preserves a completed game when its winner retires before confirming it', function() {
+		var presses = [
+			{type: 'pick_side', team1_left: true},
+			{type: 'pick_server', team_id: 0, player_id: 0},
+			{type: 'love-all'},
+		];
+		press_score(presses, 10, 10);
+		press_score(presses, 1, 0);
+		presses.push({type: 'retired', team_id: 0, player_id: 0});
+
+		var expected = [[11, 10], [0, 11], [0, 11], [0, 11]];
+		assert.deepStrictEqual(bup.calc.netscore(state_after(presses, SINGLES_SETUP)), expected);
+		presses.push({type: 'postmatch-confirm'});
+		assert.deepStrictEqual(bup.calc.netscore(state_after(presses, SINGLES_SETUP)), expected);
+	});
+
 	_it('calc.netscore', function() {
 		var presses = [{
 			type: 'pick_side',

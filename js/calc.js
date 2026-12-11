@@ -1228,11 +1228,21 @@ function note_history(presses) {
 				scores.push([0, 0]);
 			}
 			var winner = s.match.team1_won ? 'left' : 'right';
-			_finish_score(scores.length - 1, scores[scores.length - 1], s.match.team1_won);
-			while (match_winner(s.setup, scores) !== winner) {
+			var last = scores.length - 1;
+			// A retirement or disqualification can arrive before a completed game's confirmation.
+			if (game_winner(s.setup, last, scores[last][0], scores[last][1]) === 'inprogress') {
+				_finish_score(last, scores[last], s.match.team1_won);
+			}
+			var max_games = max_game_count(s.setup);
+			var result = match_winner(s.setup, scores);
+			while (result === 'inprogress' && scores.length < max_games) {
 				var extra_score = [0, 0];
 				_finish_score(scores.length, extra_score, s.match.team1_won);
 				scores.push(extra_score);
+				result = match_winner(s.setup, scores);
+			}
+			if (result !== winner) {
+				throw new Error('Cannot complete network score for the declared match winner');
 			}
 		}
 
